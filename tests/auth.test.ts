@@ -90,6 +90,20 @@ describe("auth middleware", () => {
       expect(body.error).toBe("Invalid API key");
     });
 
+    test("returns 401 for empty token", async () => {
+      process.env.CAPTURE_API_KEY = "test-key";
+      const app = new Hono();
+      app.use("/*", authMiddleware());
+      app.get("/test", (c) => c.json({ data: "success" }));
+
+      const res = await app.request("/test", {
+        headers: { Authorization: "Bearer " },
+      });
+      expect(res.status).toBe(401);
+      const body = await res.json();
+      expect(body.error).toBe("Missing or invalid Authorization header");
+    });
+
     test("returns 500 when API key not configured", async () => {
       delete process.env.CAPTURE_API_KEY;
       const app = new Hono();

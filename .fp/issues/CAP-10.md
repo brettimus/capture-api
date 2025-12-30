@@ -2,14 +2,16 @@
 id: 72aec393-0b53-4a44-a954-f88833354d3a
 short_id: CAP-10
 title: Auth middleware tests
-status: todo
+status: in-progress
 parent: null
 dependencies:
   - CAP-4
 branch: ""
-revisions: null
+revisions:
+  sha: cb6f383f005862c08588b881ce432d562abe83b1
+  _tag: Git
 created_at: 2025-12-30T21:47:34.126Z
-updated_at: 2025-12-30T21:47:34.126Z
+updated_at: 2025-12-30T22:29:09.786Z
 ---
 
 Create tests for authentication middleware.
