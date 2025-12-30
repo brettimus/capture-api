@@ -2,16 +2,18 @@
 id: 904a1359-c20e-424a-b041-af1df93f77d1
 short_id: CAP-7
 title: Stats endpoint
-status: in-progress
+status: done
 parent: null
 dependencies:
   - CAP-6
 branch: ""
 revisions:
-  sha: db890bf302219ea1e062a0d022c125438524eb37
-  _tag: Git
+  - _tag: Git
+    sha: db890bf302219ea1e062a0d022c125438524eb37
+  - sha: e6144c92008cc9f75c4a97e96973208c1f332a9e
+    _tag: Git
 created_at: 2025-12-30T21:47:00.178Z
-updated_at: 2025-12-30T22:13:30.943Z
+updated_at: 2025-12-30T22:15:18.551Z
 ---
 
 Implement statistics endpoint for capture analytics.
