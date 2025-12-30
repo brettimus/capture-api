@@ -2,14 +2,16 @@
 id: 264585e8-1f70-4e98-ae85-40819a7a49bc
 short_id: CAP-11
 title: Capture API tests
-status: todo
+status: in-progress
 parent: null
 dependencies:
   - CAP-6
 branch: ""
-revisions: null
+revisions:
+  sha: 602bd1f3e57f8531139940308bb204701c82653f
+  _tag: Git
 created_at: 2025-12-30T21:47:45.680Z
-updated_at: 2025-12-30T21:47:45.680Z
+updated_at: 2025-12-30T22:25:19.763Z
 ---
 
 Create tests for capture CRUD endpoints.

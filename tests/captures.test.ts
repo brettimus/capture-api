@@ -5,8 +5,8 @@ import { createDatabase } from "../src/db/schema";
 import { captures } from "../src/routes/captures";
 
 /**
- * Quick integration tests for capture CRUD routes.
- * Full test suite is CAP-11.
+ * Full test suite for capture CRUD routes (CAP-11).
+ * Tests all happy paths and error cases for the Capture API.
  */
 
 type Env = {
@@ -90,6 +90,42 @@ describe("captures routes", () => {
       const body = await res.json();
       expect(body.error).toContain("empty");
     });
+
+    test("returns 400 for invalid tags format - not an array", async () => {
+      const res = await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Test", tags: "not-an-array" }),
+      });
+
+      expect(res.status).toBe(400);
+      const body = await res.json();
+      expect(body.error).toContain("tags must be an array");
+    });
+
+    test("returns 400 for invalid tags format - non-string items", async () => {
+      const res = await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Test", tags: [1, 2, 3] }),
+      });
+
+      expect(res.status).toBe(400);
+      const body = await res.json();
+      expect(body.error).toContain("tags must be an array of strings");
+    });
+
+    test("returns 400 for invalid JSON body", async () => {
+      const res = await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "not valid json",
+      });
+
+      expect(res.status).toBe(400);
+      const body = await res.json();
+      expect(body.error).toContain("Invalid JSON");
+    });
   });
 
   describe("GET /api/captures", () => {
@@ -139,6 +175,147 @@ describe("captures routes", () => {
       expect(res.status).toBe(200);
       const body = await res.json();
       expect(body.data.length).toBe(1);
+    });
+
+    test("filters by tag correctly", async () => {
+      // Create captures with different tags
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Work task", tags: ["work", "important"] }),
+      });
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Personal note", tags: ["personal"] }),
+      });
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Another work item", tags: ["work"] }),
+      });
+
+      // Filter by 'work' tag
+      const res = await app.request("/api/captures?tag=work");
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.data.length).toBe(2);
+      const contents = body.data.map((c: { content: string }) => c.content);
+      expect(contents).toContain("Work task");
+      expect(contents).toContain("Another work item");
+      expect(contents).not.toContain("Personal note");
+    });
+
+    test("filters by tag - returns empty for non-matching tag", async () => {
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Some content", tags: ["foo"] }),
+      });
+
+      const res = await app.request("/api/captures?tag=nonexistent");
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.data).toEqual([]);
+    });
+
+    test("searches content correctly", async () => {
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Article about machine learning and AI" }),
+      });
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Recipe for chocolate cake" }),
+      });
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Deep learning tutorial" }),
+      });
+
+      // Search for 'learning'
+      const res = await app.request("/api/captures?search=learning");
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.data.length).toBe(2);
+      const contents = body.data.map((c: { content: string }) => c.content);
+      expect(contents).toContain("Article about machine learning and AI");
+      expect(contents).toContain("Deep learning tutorial");
+      expect(contents).not.toContain("Recipe for chocolate cake");
+    });
+
+    test("search is case insensitive", async () => {
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "IMPORTANT MEETING notes" }),
+      });
+
+      const res = await app.request("/api/captures?search=important");
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.data.length).toBe(1);
+      expect(body.data[0].content).toBe("IMPORTANT MEETING notes");
+    });
+
+    test("search returns empty for non-matching term", async () => {
+      await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Some content here" }),
+      });
+
+      const res = await app.request("/api/captures?search=nonexistent");
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.data).toEqual([]);
+    });
+
+    test("returns 400 for invalid limit parameter", async () => {
+      const res = await app.request("/api/captures?limit=invalid");
+      expect(res.status).toBe(400);
+      const body = await res.json();
+      expect(body.error).toContain("limit");
+    });
+
+    test("returns 400 for negative limit parameter", async () => {
+      const res = await app.request("/api/captures?limit=-1");
+      expect(res.status).toBe(400);
+      const body = await res.json();
+      expect(body.error).toContain("limit");
+    });
+
+    test("deleted captures do not appear in list", async () => {
+      // Create two captures
+      const createRes1 = await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Keep this" }),
+      });
+      const created1 = await createRes1.json();
+
+      const createRes2 = await app.request("/api/captures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Delete this" }),
+      });
+      const created2 = await createRes2.json();
+
+      // Delete one capture
+      await app.request(`/api/captures/${created2.data.id}`, {
+        method: "DELETE",
+      });
+
+      // List should only show the non-deleted capture
+      const res = await app.request("/api/captures");
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.data.length).toBe(1);
+      expect(body.data[0].content).toBe("Keep this");
+      expect(body.data[0].id).toBe(created1.data.id);
     });
   });
 
