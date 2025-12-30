@@ -2,14 +2,16 @@
 id: 3195511b-643f-4268-be33-f98aa36cea19
 short_id: CAP-3
 title: Database query functions
-status: todo
+status: in-progress
 parent: null
 dependencies:
   - CAP-2
 branch: ""
-revisions: null
+revisions:
+  sha: 2058f4abf491c2af855224c07c98abf39f822085
+  _tag: Git
 created_at: 2025-12-30T21:46:18.683Z
-updated_at: 2025-12-30T21:46:18.683Z
+updated_at: 2025-12-30T21:57:43.023Z
 ---
 
 Implement CRUD operations for captures table.
