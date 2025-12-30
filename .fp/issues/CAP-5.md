@@ -2,14 +2,16 @@
 id: aff1c278-75cd-49f4-be15-847530145d12
 short_id: CAP-5
 title: Health check endpoint
-status: todo
+status: in-progress
 parent: null
 dependencies:
   - CAP-1
 branch: ""
-revisions: null
+revisions:
+  sha: 040ba975e5c7f78469bdff661593b719ddd2f130
+  _tag: Git
 created_at: 2025-12-30T21:46:38.024Z
-updated_at: 2025-12-30T21:46:38.024Z
+updated_at: 2025-12-30T22:05:41.298Z
 ---
 
 Implement health check endpoint (no auth required).
