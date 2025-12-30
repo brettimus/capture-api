@@ -2,15 +2,17 @@
 id: a81357de-84ae-473b-a4a7-61502d75e717
 short_id: CAP-6
 title: Capture CRUD routes
-status: todo
+status: in-progress
 parent: null
 dependencies:
   - CAP-3
   - CAP-4
 branch: ""
-revisions: null
+revisions:
+  sha: e36857ffb7c444622133170821f9fd10bf2e3717
+  _tag: Git
 created_at: 2025-12-30T21:46:48.799Z
-updated_at: 2025-12-30T21:46:48.799Z
+updated_at: 2025-12-30T22:08:50.239Z
 ---
 
 Implement REST API routes for capture operations.
