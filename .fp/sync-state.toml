@@ -1,0 +1,7 @@
+# FP Sync State (local only)
+# Do not edit manually - managed by fp sync engine
+
+client_id = "01KDRKK533HA5MQQ7QCHV86APD"
+client_seq = 12
+last_pulled_seq = 0
+last_pushed_client_seq = 0
