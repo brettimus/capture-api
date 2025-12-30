@@ -2,14 +2,16 @@
 id: 8e835a71-5756-463a-b4ca-d8f951fbb594
 short_id: CAP-9
 title: MCP server implementation
-status: todo
+status: in-progress
 parent: null
 dependencies:
   - CAP-3
 branch: ""
-revisions: null
+revisions:
+  sha: 4908561f16da72985158714067d1ae103df4e886
+  _tag: Git
 created_at: 2025-12-30T21:47:23.468Z
-updated_at: 2025-12-30T21:47:23.468Z
+updated_at: 2025-12-30T22:32:12.682Z
 ---
 
 Implement MCP server for Claude integration.
