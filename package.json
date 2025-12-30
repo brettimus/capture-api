@@ -1,0 +1,22 @@
+{
+  "name": "capture-api",
+  "version": "1.0.0",
+  "description": "A personal capture API for saving quick notes, links, and thoughts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "mcp": "bun run src/mcp/server.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'No linter configured'",
+    "format": "echo 'No formatter configured'",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.0.0"
+  }
+}

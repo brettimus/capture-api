@@ -1,2 +1,15 @@
 # FP snapshot directory (isolated git repo for workdir snapshots)
 .fp/snapshots/
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+
+# Database
+*.db
+*.db-journal
+
+# Build artifacts
+dist/

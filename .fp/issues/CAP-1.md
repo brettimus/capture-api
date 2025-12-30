@@ -2,13 +2,15 @@
 id: a318dd23-d66c-4d91-bfd6-bcd37a6cdaf1
 short_id: CAP-1
 title: Project setup and configuration
-status: todo
+status: in-progress
 parent: null
 dependencies: []
 branch: ""
-revisions: null
+revisions:
+  sha: 0427bbf564701c09e67487dc4717f54e01f0e967
+  _tag: Git
 created_at: 2025-12-30T21:45:57.596Z
-updated_at: 2025-12-30T21:45:57.596Z
+updated_at: 2025-12-30T21:50:39.113Z
 ---
 
 Initialize the Bun/TypeScript project with proper configuration.
