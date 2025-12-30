@@ -2,16 +2,18 @@
 id: 940c763a-d488-474c-a273-4ee5c937bab8
 short_id: CAP-4
 title: API key authentication middleware
-status: in-progress
+status: done
 parent: null
 dependencies:
   - CAP-1
 branch: ""
 revisions:
-  sha: 1c8723c3890e912b1d07e9727b29f6b76aed826a
-  _tag: Git
+  - _tag: Git
+    sha: 1c8723c3890e912b1d07e9727b29f6b76aed826a
+  - sha: be17a29c8eed3269ce0d2b5034d2d68307c7f546
+    _tag: Git
 created_at: 2025-12-30T21:46:30.363Z
-updated_at: 2025-12-30T22:02:05.096Z
+updated_at: 2025-12-30T22:03:45.747Z
 ---
 
 Implement bearer token authentication for API routes.
