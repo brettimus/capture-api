@@ -2,16 +2,18 @@
 id: 9e09eeab-c80b-4e79-adce-cef7bbc68109
 short_id: CAP-8
 title: Main server entry point
-status: todo
+status: in-progress
 parent: null
 dependencies:
   - CAP-4
   - CAP-5
   - CAP-6
 branch: ""
-revisions: null
+revisions:
+  sha: b934ecd67dd5d6b41f641d34371a6a423c903898
+  _tag: Git
 created_at: 2025-12-30T21:47:11.529Z
-updated_at: 2025-12-30T21:47:11.529Z
+updated_at: 2025-12-30T22:17:46.174Z
 ---
 
 Create main entry point that wires together all components.
