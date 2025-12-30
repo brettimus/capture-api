@@ -2,14 +2,18 @@
 id: a6f98caa-4547-43e0-a40b-c6e95bef2d1d
 short_id: CAP-12
 title: API key generation on first run
-status: todo
+status: done
 parent: null
 dependencies:
   - CAP-8
 branch: ""
-revisions: null
+revisions:
+  - _tag: Git
+    sha: 40f0cc54e20d8d4710aa31f5e2b50c1338823433
+  - sha: 73841084ddcc0158f04a7730d1287cd67c8a3133
+    _tag: Git
 created_at: 2025-12-30T21:47:57.502Z
-updated_at: 2025-12-30T21:47:57.502Z
+updated_at: 2025-12-30T22:41:15.874Z
 ---
 
 Implement automatic API key generation on first run.
